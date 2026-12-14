@@ -321,41 +321,25 @@ const CARD_MICRO = [
 const CARD_PHARM_COAG = [
   {
     label: "Heme/Onc → 6. Platelets",
-    tag: "#AK_Step1_v12::#Bootcamp::Hematology_and_Oncology::06_Platelets",
-    videos: [
-      "Platelet Overview",
-      "Primary Hemostasis",
-      "Platelet Disorders",
-      "Thrombotic Microangiopathies",
-      "Antiplatelet Medications",
-    ],
+    lesson: "Video 5",
+    tag: "#AK_Step1_v12::#Bootcamp::Hematology_and_Oncology::06_Platelets::05_Antiplatelet_Medications",
+    videos: ["Antiplatelet Medications"],
   },
   {
     label: "Heme/Onc → 7. Coagulation and Fibrinolysis",
-    tag: "#AK_Step1_v12::#Bootcamp::Hematology_and_Oncology::07_Coagulation_and_Fibrinolysis",
-    videos: [
-      "Coagulation Cascade",
-      "Bleeding Time, PT, INR, and PTT",
-      "Mixing Studies, Ristocetin, and D-dimer",
-      "Fibrinolysis and Inhibitors of Hemostasis",
-      "Thrombophilias",
-      "Von Willebrand Disease",
-      "Hemophilia",
-      "Disseminated Intravascular Coagulation",
-      "Vitamin K Dependent Coagulation Factors",
-      "Anticoagulation",
-    ],
+    lesson: "Video 10",
+    tag: "#AK_Step1_v12::#Bootcamp::Hematology_and_Oncology::07_Coagulation_and_Fibrinolysis::10_Anticoagulation",
+    videos: ["Anticoagulation"],
   },
 ];
 
 const CARD_PHARM_LIPID = [
-  "Introduction to Lipid Transport Proteins and Enzymes: Lipoproteins",
-  "Introduction to Lipid Transport Proteins and Enzymes: Enzymes and Apolipoproteins",
-  "Lipid Transport: Triglyceride and Cholesterol Import to Liver",
-  "Lipid Transport: Lipoprotein Export from Liver",
-  "Lipid Transport: Peripheral Cholesterol Activity and Summary",
-  "Hyperlipidemia Pharmacology",
-  "Familial Dyslipidemias",
+  {
+    label: "Biochemistry → 9. Lipid Metabolism",
+    lesson: "Video 9",
+    tag: "#AK_Step1_v12::#Bootcamp::Biochemistry::09_Lipid_Metabolism::09_Hyperlipidemia_Pharmacology",
+    videos: ["Hyperlipidemia Pharmacology"],
+  },
 ];
 
 const CARD_SKETCHYPATH = [
@@ -400,13 +384,19 @@ const CARD_TAG_INDEX = [
     warn: "Videos 06-11 only. Videos 01-05 (pneumonia) were already done in Pulm + Renal.",
   },
   {
-    label: "BootCamp Heme/Onc — Platelets + Coagulation",
-    tag: "#AK_Step1_v12::#Bootcamp::Hematology_and_Oncology::06_Platelets · ::07_Coagulation_and_Fibrinolysis",
+    label: "BootCamp Heme/Onc — Antiplatelet Medications",
+    tag: "#AK_Step1_v12::#Bootcamp::Hematology_and_Oncology::06_Platelets::05_Antiplatelet_Medications",
+    warn: "Lesson tag, not the chapter tag. The rest of ch.6 is Heme/Onc.",
   },
   {
-    label: "BootCamp Biochem — Lipid Metabolism",
-    tag: "#AK_Step1_v12::#Bootcamp::Biochemistry::09_Lipid_Metabolism",
-    warn: "Lessons 04-10 (transport, hyperlipidemia pharm, familial dyslipidemias).",
+    label: "BootCamp Heme/Onc — Anticoagulation",
+    tag: "#AK_Step1_v12::#Bootcamp::Hematology_and_Oncology::07_Coagulation_and_Fibrinolysis::10_Anticoagulation",
+    warn: "Lesson tag, not the chapter tag. The rest of ch.7 is Heme/Onc.",
+  },
+  {
+    label: "BootCamp Biochem — Hyperlipidemia Pharmacology",
+    tag: "#AK_Step1_v12::#Bootcamp::Biochemistry::09_Lipid_Metabolism::09_Hyperlipidemia_Pharmacology",
+    warn: "Lesson tag, not the chapter tag. The rest of ch.9 is Biochemistry.",
   },
   { label: "SketchyPath — Cardiac", tag: "#AK_Step1_v12::#SketchyPath::01_Cardiac" },
   { label: "SketchyPath — Vascular", tag: "#AK_Step1_v12::#SketchyPath::02_Vascular" },
@@ -416,8 +406,8 @@ const CARD_TAG_INDEX = [
 const CARD_CHECKLIST_ITEMS = [
   { id: "bc-cardio", text: "BootCamp Cardiology — all 28 chapters, ~153 videos, ~22 hours. Embryology and physiology included." },
   { id: "bc-micro", text: "BootCamp Micro ch.32 — videos 6-11 only (endocarditis + rheumatic fever)" },
-  { id: "pharm-coag", text: "Anticoagulants + antiplatelets — BootCamp Heme/Onc ch.6 and ch.7" },
-  { id: "pharm-lipid", text: "Lipid drugs — BootCamp Biochem ch.9, lessons 4-10" },
+  { id: "pharm-coag", text: "Anticoagulants + antiplatelets — 2 videos only: Heme/Onc ch.6 video 5 and ch.7 video 10" },
+  { id: "pharm-lipid", text: "Lipid drugs — 1 video only: Biochem ch.9 video 9, Hyperlipidemia Pharmacology" },
   { id: "bnb", text: "Boards and Beyond — cardiac auscultation / valve exam video (optional but recommended)" },
   { id: "sketchy-cards", text: "Unsuspend SketchyPath Cardiac + Vascular cards. Cards only — do not watch the videos." },
   { id: "pathoma-cards", text: "Unsuspend Pathoma ch.8 Cardiac cards. Cards only — do not watch the videos." },
@@ -523,12 +513,12 @@ function Cardiology() {
             endocarditis and rheumatic fever half. You did videos 1-5 last block.
           </li>
           <li>
-            <span className="font-semibold text-navy-900">Anticoagulants and antiplatelets</span> — BootCamp files
-            these under Hematology/Oncology, chapters 6 and 7.
+            <span className="font-semibold text-navy-900">Anticoagulants and antiplatelets</span> — two videos,
+            filed under Hematology/Oncology. Just the drugs, not the chapters.
           </li>
           <li>
-            <span className="font-semibold text-navy-900">Lipid-lowering drugs</span> — BootCamp files these under
-            Biochemistry, chapter 9 (Lipid Metabolism).
+            <span className="font-semibold text-navy-900">Lipid-lowering drugs</span> — one video, filed under
+            Biochemistry. Just the drugs.
           </li>
           <li>
             <span className="font-semibold text-navy-900">SketchyPath + Pathoma cardiac cards</span> — unsuspend
@@ -588,8 +578,10 @@ function Cardiology() {
         tone="teal"
       >
         <p className="text-sm text-slate-600 mb-4">
-          Two drug families belong to this block clinically but live in other BootCamp subjects. This is exactly the
-          kind of thing a resource&apos;s table of contents hides and an exam does not care about.
+          Two drug families belong to this block clinically but live in other BootCamp subjects. You want{" "}
+          <span className="font-semibold text-navy-900">three videos total</span> — just the drugs. The chapters
+          they sit in are full of hematology and biochemistry that belongs to those blocks, not this one. Do not
+          get pulled into the rest of the chapter.
         </p>
 
         <h4 className="font-semibold text-navy-800 mb-1 text-sm">
@@ -598,7 +590,9 @@ function Cardiology() {
         <div className="space-y-4 mb-5">
           {CARD_PHARM_COAG.map((g) => (
             <div key={g.tag}>
-              <p className="text-sm font-semibold text-navy-900">{g.label}</p>
+              <p className="text-sm font-semibold text-navy-900">
+                {g.label} <span className="font-normal text-slate-400">— {g.lesson} only</span>
+              </p>
               <ul className="space-y-1 text-sm text-slate-600 mt-1">
                 {g.videos.map((v) => (
                   <li key={v} className="text-navy-900 font-medium">
@@ -613,30 +607,36 @@ function Cardiology() {
           ))}
         </div>
         <p className="text-xs text-slate-500 italic mb-5">
-          The coagulation cascade and the lab-value videos come along with the drugs. Take them — anticoagulant
-          questions are almost always really PT/INR/PTT questions wearing a hat. These chapters also return in
-          Neuro + Heme/Onc, so you are front-loading, not duplicating.
+          The rest of those two chapters — the coagulation cascade, PT/INR/PTT, von Willebrand, hemophilia, DIC,
+          the thrombophilias, platelet disorders — is Heme/Onc. You will do all of it in that block. Unsuspend only
+          these two lesson tags, not the chapter tags.
         </p>
 
         <h4 className="font-semibold text-navy-800 mb-1 text-sm">
           Lipid drugs — Biochemistry ch.9, Lipid Metabolism
         </h4>
-        <ul className="space-y-1 text-sm text-slate-600 mb-2">
-          {CARD_PHARM_LIPID.map((v) => (
-            <li key={v} className="text-navy-900 font-medium">
-              {v}
-            </li>
+        <div className="space-y-4 mb-2">
+          {CARD_PHARM_LIPID.map((g) => (
+            <div key={g.tag}>
+              <p className="text-sm font-semibold text-navy-900">
+                {g.label} <span className="font-normal text-slate-400">— {g.lesson} only</span>
+              </p>
+              <ul className="space-y-1 text-sm text-slate-600 mt-1">
+                {g.videos.map((v) => (
+                  <li key={v} className="text-navy-900 font-medium">
+                    {v}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-[11px] text-slate-400 mt-1 break-all">
+                <code className="bg-slate-100 px-1 py-0.5 rounded">{g.tag}</code>
+              </p>
+            </div>
           ))}
-        </ul>
-        <p className="text-[11px] text-slate-400 mb-2 break-all">
-          <code className="bg-slate-100 px-1 py-0.5 rounded">
-            #AK_Step1_v12::#Bootcamp::Biochemistry::09_Lipid_Metabolism
-          </code>
-        </p>
+        </div>
         <p className="text-xs text-slate-500 italic mb-4">
-          Lessons 4 through 10. Statins, fibrates, ezetimibe, bile acid resins and PCSK9 inhibitors are all in
-          &quot;Hyperlipidemia Pharmacology&quot; — but that video assumes you have the lipoprotein transport
-          videos just before it, so do not jump straight to it.
+          Statins, fibrates, ezetimibe, bile acid resins and PCSK9 inhibitors are all in this one video. The
+          lipoprotein transport videos around it are biochemistry — leave them.
         </p>
 
         <div className="rounded-lg bg-slate-100 p-3">
@@ -756,10 +756,26 @@ function Cardiology() {
       <Collapsible
         title="Custom High-Yield Cards"
         subtitle="Enrique's additional cards for this block"
-        badge="TBD"
-        tone="default"
+        tone="teal"
       >
-        <p className="text-sm text-slate-600">Deck not uploaded yet.</p>
+        <p className="text-sm text-slate-600 mb-3">
+          The extra layer on top of AnKing. Import it; it lands under{" "}
+          <code className="text-xs bg-slate-100 px-1 py-0.5 rounded break-all">
+            MS2::HY Enrique&apos;s Custom Cards::Cardio
+          </code>
+          . Study these alongside your AnKing reviews, not as a separate pile.
+        </p>
+        <a
+          href="https://drive.google.com/drive/folders/16l4n6MligOMj0WyHwh-9m65hFLJjNaFy?usp=sharing"
+          target="_blank"
+          rel="noreferrer"
+          className="text-teal-600 underline hover:text-teal-700 text-sm font-semibold"
+        >
+          Download the Cardiology custom deck (.apkg)
+        </a>
+        <p className="text-xs text-slate-500 mt-2">
+          Hosted on Drive rather than in the repo — the deck ships with its images and is too large for GitHub.
+        </p>
       </Collapsible>
 
       {/* Mehlman */}
