@@ -30,6 +30,8 @@ function App() {
     content = <IB4 />;
   } else if (path === "#/block/pulm-renal") {
     content = <PulmRenal />;
+  } else if (path === "#/block/cardio") {
+    content = <Cardiology />;
   } else if (path.startsWith("#/block/")) {
     content = <BlockPage blockId={path.replace("#/block/", "")} />;
   } else {
