@@ -782,19 +782,46 @@ function Cardiology() {
       <Collapsible
         title="Final-Days Resources — Mehlman High-Yield"
         subtitle="1-2 days before the exam: read + do the matching Anki cards"
-        badge="TBD"
-        tone="default"
+        tone="navy"
       >
-        <p className="text-sm text-slate-600 mb-2">
-          Mehlman&apos;s cardiology PDF applies here. Read it in the last 48 hours and do his matching Anki cards
-          alongside — on top of the question phase, not instead of it.
+        <p className="text-sm text-slate-600 mb-3">
+          Read this in the last 48 hours and do Mehlman&apos;s matching Anki cards alongside it — on top of the
+          question phase, not instead of it.
         </p>
-        <p className="text-sm text-slate-600">
-          The Mehlman PDFs Anki deck covers every block and is downloadable from the{" "}
-          <a href="#/block/ib1" className="text-teal-600 underline hover:text-teal-700">
-            IB1 page
-          </a>{" "}
-          — import it once. Cardio PDF link to be added.
+        <ul className="list-disc pl-5 space-y-1 text-sm text-slate-600 mb-3">
+          <li>
+            <a
+              href="https://drive.google.com/file/d/1egfkOtZrjaG8AiVMKtN1QSiKup-91C7B/view?usp=sharing"
+              target="_blank"
+              rel="noreferrer"
+              className="text-teal-600 underline hover:text-teal-700"
+            >
+              Mehlman — High Yield Cardiology (PDF)
+            </a>
+          </li>
+          <li>
+            <a
+              href="./Mehlman-PDFs-Anki.apkg"
+              target="_blank"
+              rel="noreferrer"
+              className="text-teal-600 underline hover:text-teal-700"
+            >
+              Mehlman PDFs Anki deck (.apkg)
+            </a>{" "}
+            <span className="text-xs text-slate-500">— covers every block, import once</span>
+          </li>
+        </ul>
+        <p className="text-xs text-slate-500">
+          The PDF and the custom deck both live in the{" "}
+          <a
+            href="https://drive.google.com/drive/folders/16l4n6MligOMj0WyHwh-9m65hFLJjNaFy?usp=sharing"
+            target="_blank"
+            rel="noreferrer"
+            className="text-teal-600 underline hover:text-teal-700"
+          >
+            Cardiology Drive folder
+          </a>
+          .
         </p>
       </Collapsible>
 
