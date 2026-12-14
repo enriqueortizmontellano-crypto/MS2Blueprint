@@ -366,6 +366,13 @@ const CARD_PATHOMA = [
   "Cardiac Tumors",
 ];
 
+const BNB_VIDEOS = [
+  "Cardiac Auscultation",
+  "Heart Sounds",
+  "EKG Basics",
+  "High-Yield EKG",
+];
+
 const CARD_AMBOSS_FILTERS = [
   { label: "Study objective", value: "USMLE Step 1" },
   { label: "Exams", value: "USMLE Step 1 + Supplemental Step 1 + Basic Science Exams — check all 11" },
@@ -408,7 +415,7 @@ const CARD_CHECKLIST_ITEMS = [
   { id: "bc-micro", text: "BootCamp Micro ch.32 — videos 6-11 only (endocarditis + rheumatic fever)" },
   { id: "pharm-coag", text: "Anticoagulants + antiplatelets — 2 videos only: Heme/Onc ch.6 video 5 and ch.7 video 10" },
   { id: "pharm-lipid", text: "Lipid drugs — 1 video only: Biochem ch.9 video 9, Hyperlipidemia Pharmacology" },
-  { id: "bnb", text: "Boards and Beyond — cardiac auscultation / valve exam video (optional but recommended)" },
+  { id: "bnb", text: "Boards and Beyond — 4 videos: Cardiac Auscultation, Heart Sounds, EKG Basics, High-Yield EKG (optional but recommended)" },
   { id: "sketchy-cards", text: "Unsuspend SketchyPath Cardiac + Vascular cards. Cards only — do not watch the videos." },
   { id: "pathoma-cards", text: "Unsuspend Pathoma ch.8 Cardiac cards. Cards only — do not watch the videos." },
   { id: "anki-unsuspend", text: "Unsuspend each BootCamp chapter's tag the day you finish it — never in one batch" },
@@ -525,8 +532,8 @@ function Cardiology() {
             them. Do not watch the videos.
           </li>
           <li>
-            <span className="font-semibold text-navy-900">Boards and Beyond</span> — one auscultation video.
-            Optional, but good.
+            <span className="font-semibold text-navy-900">Boards and Beyond</span> — four videos: auscultation,
+            heart sounds, and the two EKG ones. Optional, but good.
           </li>
         </ul>
       </Collapsible>
@@ -715,18 +722,33 @@ function Cardiology() {
 
       {/* BnB */}
       <Collapsible
-        title="Boards and Beyond — Cardiac Auscultation"
+        title="Boards and Beyond — Four Videos"
         subtitle="Optional. Recommended anyway."
-        badge="TBD"
-        tone="default"
+        defaultOpen
+        tone="teal"
       >
-        <p className="text-sm text-slate-600 mb-2">
-          There is one Boards and Beyond video on valve physical exam and murmurs that is genuinely better than the
-          BootCamp equivalent. BootCamp covers the same ground in ch.9 (Auscultation, Heart Sounds), so this is not
-          a gap — it is a second explanation of the hardest-to-picture topic in the block, and it is worth the
-          twenty minutes.
+        <p className="text-sm text-slate-600 mb-3">
+          Four Boards and Beyond videos that are genuinely better than the BootCamp equivalents. BootCamp covers
+          all of this ground, so none of it is a gap — this is a second explanation of the two hardest-to-picture
+          topics in the block, from someone who explains them better.
         </p>
-        <p className="text-sm text-slate-600">Exact video link to be added.</p>
+        <ul className="space-y-1 text-sm text-slate-600 mb-3">
+          {BNB_VIDEOS.map((v) => (
+            <li key={v} className="text-navy-900 font-medium">
+              {v}
+            </li>
+          ))}
+        </ul>
+        <p className="text-sm text-slate-600 mb-2">
+          Pair the first two with BootCamp ch.9 (Auscultation, Heart Sounds) and the EKG pair with ch.12, 16 and
+          24. Murmurs and EKG are the two things in cardiology you cannot reason your way through on exam day —
+          you either recognize the pattern or you do not, and seeing it explained twice is how recognition gets
+          built.
+        </p>
+        <p className="text-xs text-slate-500 italic">
+          Optional in the sense that you will pass without them. Not optional in the sense that they are cheap and
+          they work.
+        </p>
       </Collapsible>
 
       {/* AnKing tags */}
